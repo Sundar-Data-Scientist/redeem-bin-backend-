@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Email Analyzer Design System - Cybersecurity Theme */
+
+@layer base {
+  :root {
+    /* Dark Charcoal Background - #1A1D2D */
+    --background: 230 25% 12%;
+    --foreground: 0 0% 100%;
+
+    /* Card and Popover - Slightly lighter charcoal */
+    --card: 230 25% 15%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 230 25% 15%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Primary - Bright Teal/Cyan #00E5FF */
+    --primary: 187 100% 50%;
+    --primary-foreground: 230 25% 12%;
+    --primary-glow: 187 100% 60%;
+
+    /* Secondary - Light Gray for secondary elements */
+    --secondary: 230 25% 20%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted - Darker gray for subtle elements */
+    --muted: 230 25% 18%;
+    --muted-foreground: 0 0% 75%;
+
+    /* Accent - Bright Blue #00BFFF */
+    --accent: 195 100% 50%;
+    --accent-foreground: 230 25% 12%;
+
+    /* Destructive - Red for errors */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Green for success states */
+    --success: 120 60% 50%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Orange for warnings */
+    --warning: 45 100% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Border and Input - Subtle borders */
+    --border: 230 25% 25%;
+    --input: 230 25% 20%;
+    --ring: 187 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Gradients - Cyber theme with new colors */
+    --gradient-cyber: linear-gradient(135deg, hsl(187 100% 50%), hsl(195 100% 50%));
+    --gradient-card: linear-gradient(145deg, hsl(230 25% 15%), hsl(230 25% 18%));
+    --gradient-danger: linear-gradient(135deg, hsl(0 85% 55%), hsl(15 90% 60%));
+    --gradient-success: linear-gradient(135deg, hsl(120 60% 50%), hsl(140 70% 55%));
+
+    /* Shadows - Glowing effects with new colors */
+    --shadow-cyber: 0 10px 30px -10px hsl(187 100% 50% / 0.3);
+    --shadow-glow: 0 0 40px hsl(187 100% 60% / 0.4);
+    --shadow-card: 0 4px 20px hsl(230 25% 12% / 0.3);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --animation-pulse: pulse 2s infinite;
+
+    /* Sidebar - Dark theme */
+    --sidebar-background: 230 25% 10%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 187 100% 50%;
+    --sidebar-primary-foreground: 230 25% 12%;
+    --sidebar-accent: 230 25% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 230 25% 25%;
+    --sidebar-ring: 187 100% 50%;
+  }
+
+  .dark {
+    /* Dark mode - Same as root since we're using dark theme by default */
+    --background: 230 25% 12%;
+    --foreground: 0 0% 100%;
+
+    --card: 230 25% 15%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 230 25% 15%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 187 100% 50%;
+    --primary-foreground: 230 25% 12%;
+
+    --secondary: 230 25% 20%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 25% 18%;
+    --muted-foreground: 0 0% 75%;
+
+    --accent: 195 100% 50%;
+    --accent-foreground: 230 25% 12%;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 25% 25%;
+    --input: 230 25% 20%;
+    --ring: 187 100% 50%;
+    
+    --sidebar-background: 230 25% 10%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 187 100% 50%;
+    --sidebar-primary-foreground: 230 25% 12%;
+    --sidebar-accent: 230 25% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 230 25% 25%;
+    --sidebar-ring: 187 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Custom cyber theme utilities */
+  .text-cyber-teal {
+    color: hsl(187 100% 50%);
+  }
+  
+  .text-cyber-blue {
+    color: hsl(195 100% 50%);
+  }
+  
+  .bg-cyber-teal {
+    background-color: hsl(187 100% 50%);
+  }
+  
+  .bg-cyber-blue {
+    background-color: hsl(195 100% 50%);
+  }
+  
+  .border-cyber-teal {
+    border-color: hsl(187 100% 50%);
+  }
+  
+  .border-cyber-blue {
+    border-color: hsl(195 100% 50%);
+  }
+  
+  /* Glow effects */
+  .glow-teal {
+    box-shadow: 0 0 20px hsl(187 100% 50% / 0.5);
+  }
+  
+  .glow-blue {
+    box-shadow: 0 0 20px hsl(195 100% 50% / 0.5);
+  }
+  
+  /* Gradient text */
+  .text-gradient-cyber {
+    background: linear-gradient(135deg, hsl(187 100% 50%), hsl(195 100% 50%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Card hover effects */
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px hsl(187 100% 50% / 0.2);
+  }
+  
+  /* Button styles */
+  .btn-cyber {
+    background: linear-gradient(135deg, hsl(187 100% 50%), hsl(195 100% 50%));
+    border: 1px solid hsl(187 100% 50%);
+    color: hsl(230 25% 12%);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-cyber:hover {
+    box-shadow: 0 0 20px hsl(187 100% 50% / 0.5);
+    transform: translateY(-1px);
+  }
+  
+  /* Status indicators */
+  .status-safe {
+    color: hsl(120 60% 50%);
+    text-shadow: 0 0 10px hsl(120 60% 50% / 0.5);
+  }
+  
+  .status-suspicious {
+    color: hsl(45 100% 50%);
+    text-shadow: 0 0 10px hsl(45 100% 50% / 0.5);
+  }
+  
+  .status-malicious {
+    color: hsl(0 85% 55%);
+    text-shadow: 0 0 10px hsl(0 85% 55% / 0.5);
+  }
+}
